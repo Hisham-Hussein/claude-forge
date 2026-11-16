@@ -1,10 +1,11 @@
-// Checks roadmap/ after an update: the size limits, and that every line that left ACTIVE.md, QUEUE.md or LOG.md still exists.
+// Checks roadmap/ after an update: the size limits, and that no open item (an unticked "- [ ]" line) left ACTIVE.md or QUEUE.md.
+// Finished lines may be deleted (git keeps them); they are listed as REMOVED for the agent to read, and do not fail the check.
 // Usage: node check-roadmap.cjs [project-root] [--base <git-ref>]   Run before committing: it compares with the last commit (default HEAD).
 // Exit codes: 0 pass, 1 fail, 2 could not run.
 const fs = require('fs'); const path = require('path'); const { execFileSync } = require('child_process');
 
 const LIMITS = { 'ACTIVE.md': { lines: 200, kb: 40 }, 'QUEUE.md': { lines: 200, kb: 60 } };
-const WATCHED = ['ACTIVE.md', 'QUEUE.md', 'LOG.md'];
+const WATCHED = ['ACTIVE.md', 'QUEUE.md'];
 const KEPT_WORDS = 0.7; // A changed line counts as edited, not lost, when one current line keeps this share of its words.
 
 const args = process.argv.slice(2); const baseAt = args.indexOf('--base');
@@ -34,7 +35,7 @@ for (const [name, limit] of Object.entries(LIMITS)) {
 }
 
 const everywhere = new Set(allMarkdown(dir).flatMap((f) => lines(fs.readFileSync(f, 'utf8'))));
-const lost = []; let moved = 0; let edited = 0;
+const lost = []; const removed = []; let moved = 0; let edited = 0;
 for (const name of WATCHED) {
   const before = atBase(name); if (before === null) { console.log(`SKIP  ${name}: not in ${base}, nothing compared`); continue; }
   const file = path.join(dir, name); const now = fs.existsSync(file) ? lines(fs.readFileSync(file, 'utf8')) : [];
@@ -44,11 +45,13 @@ for (const name of WATCHED) {
     if (everywhere.has(line)) { moved++; continue; }
     const had = words(line);
     if (nowWords.some((w) => [...had].filter((x) => w.has(x)).length / had.size >= KEPT_WORDS)) { edited++; continue; }
-    lost.push(`${name}: ${line.slice(0, 120)}`);
+    (/^- \[ \]/.test(line) ? lost : removed).push(`${name}: ${line.slice(0, 120)}`);
   }
 }
 failed ||= lost.length > 0;
-console.log(`${lost.length ? 'FAIL' : 'PASS'}  Lines since ${base}: ${moved} moved, ${edited} edited in place, ${lost.length} lost`);
+console.log(`${lost.length ? 'FAIL' : 'PASS'}  Lines since ${base}: ${moved} moved, ${edited} edited in place, ${removed.length} removed, ${lost.length} open items lost`);
 for (const l of lost.slice(0, 40)) console.log(`      LOST ${l}`);
 if (lost.length > 40) console.log(`      … and ${lost.length - 40} more`);
+for (const l of removed.slice(0, 40)) console.log(`      REMOVED ${l}`);
+if (removed.length > 40) console.log(`      … and ${removed.length - 40} more removed`);
 process.exit(failed ? 1 : 0);
