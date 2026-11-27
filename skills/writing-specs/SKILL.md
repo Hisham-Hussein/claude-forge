@@ -1,6 +1,6 @@
 ---
 name: writing-specs
-description: How a spec, design document or UX document gets written - spikes first, phases of about 80-120 lines each checked, reviewed by Opus 5.5 at high effort, fixed and committed, then the Verification Checklist, the builder check and Mode D. Use it whenever you write, draft, extend or finish a spec, design or UX document, even if the user only says "write the spec", "brainstorm this" or "design X"; it runs superpowers:brainstorming itself, so start here.
+description: How a spec, design document or UX document gets written - spikes first, phases of about 80-120 lines each checked, reviewed by Opus 5.5 at high effort, fixed and committed, then the Verification Checklist, the builder check and Mode D. Use it instead of calling superpowers:brainstorming directly whenever the work ends in a written spec, design or UX document, even if the user only says "write the spec", "brainstorm this" or "design X"; it runs superpowers:brainstorming itself.
 ---
 
 # Writing specs

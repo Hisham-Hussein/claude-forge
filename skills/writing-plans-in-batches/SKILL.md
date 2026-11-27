@@ -1,6 +1,6 @@
 ---
 name: writing-plans-in-batches
-description: How an implementation plan gets written - split at dependency boundaries (7-15 tasks), ask Hisham which engine reviews (Claude Opus 5.5, Codex gpt-6.2-sol, OpenCode deepseek-v4.1-flash, Antigravity gemini-4-neon), write in dependency batches with mechanical checks and one review per batch, then Mode D. Use it whenever you write, split or extend an implementation plan, even if the user only says "write the plan", "plan this spec" or "next plan"; it runs superpowers:writing-plans itself, so start here.
+description: How an implementation plan gets written - split at dependency boundaries (7-15 tasks), ask Hisham which engine reviews (Claude Opus 5.5, Codex gpt-6.2-sol, OpenCode deepseek-v4.1-flash, Antigravity gemini-4-neon), write in dependency batches with mechanical checks and one review per batch, then Mode D. Use it instead of calling superpowers:writing-plans directly whenever you write, split or extend an implementation plan, even if the user only says "write the plan", "plan this spec" or "next plan"; it runs superpowers:writing-plans itself.
 ---
 
 # Writing plans in batches
