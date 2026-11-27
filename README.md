@@ -35,6 +35,8 @@ claude --plugin-dir ~/.claude/plugins/marketplaces/claude-forge
 | `fix-drift` | Fix contract drifts between directives and scripts |
 | `fork-terminal` | Distribute tasks across multiple terminal sessions |
 | `ship-learn-next` | Process learning content and ship insights |
+| `writing-specs` | How a spec or UX document gets written: runs superpowers:brainstorming, then phases with checks and reviews, the Verification Checklist and Mode D |
+| `writing-plans-in-batches` | How a plan gets written: runs superpowers:writing-plans, asks which engine reviews, then dependency batches with checks and reviews, then Mode D |
 | `reviewing-documents` | Independent reviewer loop on any non-code document until it is ready for its next reader |
 | `skills-discovery` | Discover and install agent skills |
 | `tapestry` | Unified content extraction and action planning |
