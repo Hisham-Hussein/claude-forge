@@ -38,6 +38,9 @@ claude --plugin-dir ~/.claude/plugins/marketplaces/claude-forge
 | `writing-specs` | How a spec or UX document gets written: runs superpowers:brainstorming, then phases with checks and reviews, the Verification Checklist and Mode D |
 | `writing-plans-in-batches` | How a plan gets written: runs superpowers:writing-plans, asks which engine reviews, then dependency batches with checks and reviews, then Mode D |
 | `reviewing-documents` | Independent reviewer loop on any non-code document until it is ready for its next reader |
+| `codex-sdd` | Runs an implementation plan with Claude orchestrating and Codex, OpenCode or Antigravity seats implementing and reviewing each task |
+| `opencode` | Runs one OpenCode turn (OpenCode Go models, NVIDIA's free models for reviews) as a sandboxed sub-agent |
+| `antigravity` | Runs one Antigravity (agy) turn as a sandboxed sub-agent |
 | `skills-discovery` | Discover and install agent skills |
 | `tapestry` | Unified content extraction and action planning |
 | `youtube-transcript` | Download and process YouTube transcripts |
