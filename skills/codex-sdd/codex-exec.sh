@@ -137,7 +137,8 @@ esac
 echo "codex-exec: provider=$provider model=$model effort=$effort sandbox=$sandbox network=${CODEX_NETWORK:-0}"
 log=$(mktemp)
 trap 'rm -f "$log"' EXIT
-timeout -k 30 "${CODEX_TIMEOUT:-3600}" codex exec --skip-git-repo-check --sandbox "$sandbox" "${pin[@]}" -m "$model" \
+# approval_policy=never: exec can't answer approval requests (0.177+ defaults to on-request and refuses them), so the seat must not ask.
+timeout -k 30 "${CODEX_TIMEOUT:-3600}" codex exec --skip-git-repo-check --sandbox "$sandbox" -c approval_policy='"never"' "${pin[@]}" -m "$model" \
   -c model_reasoning_effort="$effort" ${last:+-o "$last"} - < "$prompt" 2>&1 | tee "$log"
 status=${PIPESTATUS[0]}
 
