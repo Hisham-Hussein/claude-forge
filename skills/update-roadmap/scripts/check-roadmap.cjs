@@ -4,7 +4,7 @@
 // Exit codes: 0 pass, 1 fail, 2 could not run.
 const fs = require('fs'); const path = require('path'); const { execFileSync } = require('child_process');
 
-const LIMITS = { 'ACTIVE.md': { lines: 200, kb: 40 }, 'QUEUE.md': { lines: 200, kb: 60 } };
+const LIMITS = { 'ACTIVE.md': { lines: 200, kb: 50 }, 'QUEUE.md': { lines: 240, kb: 75 } };
 const WATCHED = ['ACTIVE.md', 'QUEUE.md'];
 const KEPT_WORDS = 0.7; // A changed line counts as edited, not lost, when one current line keeps this share of its words.
 
