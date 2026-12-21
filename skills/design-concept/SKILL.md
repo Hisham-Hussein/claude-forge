@@ -34,7 +34,7 @@ A competitor's colour or an inspiration site's feature does not cross over.
 
 ## Decisions first
 
-Before the run starts, find what the user has already decided, the same way the idea is found: look in the project first (brief, story map, PRD, UX plan, constitution, design notes), and ask only about what is left. A skill run on another product has no such notes, so never assume any.
+Before the run starts, find what the user has already decided, the same way the idea is found: look in the project first (brief, story map, PRD, UX plan, front-end rules, design notes), and ask only about what is left. A skill run on another product has no such notes, so never assume any.
 
 Settle these three, and ask them together, once:
 

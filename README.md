@@ -29,7 +29,7 @@ claude --plugin-dir ~/.claude/plugins/marketplaces/claude-forge
 | `create-requirements` | Transform business cases into formal requirements |
 | `deepeval` | Work with DeepEval testing framework |
 | `design-concept` | Turns a design inspiration into a DESIGN.md and working screens, gated by design-review and an outside check |
-| `design-review` | Reviews screens, mockups, code and DESIGN.md files against a concept's own DESIGN.md, an optional constitution and Material 3 |
+| `design-review` | Reviews screens, mockups, code and DESIGN.md files against a concept's own DESIGN.md, the project's front-end rules if any and Material 3 |
 | `execute-phase` | Execute phases from project plans |
 | `expertise` | Domain expertise guidance |
 | `fix-drift` | Fix contract drifts between directives and scripts |

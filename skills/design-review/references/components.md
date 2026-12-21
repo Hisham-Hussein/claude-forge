@@ -8,7 +8,7 @@ Each line ends with its source: a DESIGN.md section, a Material page (key below)
 
 **M3** before a question means Material decides when DESIGN.md has no rule on it (severity: Advisory; SKILL.md says how to apply it). If DESIGN.md has a rule, DESIGN.md is right.
 
-Walk only the components the target uses, named as in DESIGN.md §5. A component §5 does not list has no checks here: use its Material page.
+Walk only the components the target uses. The names below are common ones: match each to DESIGN.md §5 by what the component does, since a project may call it something else. A component §5 does not list has no checks here: use its Material page.
 
 If §10 says the mockups draw some controls as plain elements, judge those against §5's names table and do not report "span is not a button".
 
@@ -50,7 +50,7 @@ Material keys are `https://m3.material.io/components/<name>/<tab>`; for example 
 - **CO-23** `see` Are pill labels short positive nouns (20 characters or fewer)? *chips/guidelines*
 - **CO-24** `see` Are pills at least 8px apart, or the gap §5 sets? *DESIGN.md §5 Choice pills; chips/guidelines*
 - **CO-25** `see` Is a pill never the step that completes a task? *chips/guidelines*
-- **CO-26** `see` Do quality labels follow the number they judge, in their fixed colours? Does each status use its one look wherever it shows? *DESIGN.md §5 Quality label, Creator status*
+- **CO-26** `see` Does a label that rates a number ("Good", "Low") follow that number, in its fixed colour? Does each status use its one look wherever it shows? *DESIGN.md §5, its label and status components*
 
 ## Checkbox and switch
 
@@ -117,8 +117,8 @@ Material keys are `https://m3.material.io/components/<name>/<tab>`; for example 
 - **CO-66** `product` Does a load under 200ms show nothing and a longer one skeletons in the content's shape, one indicator per group rather than per item? *DESIGN.md §5 Progress, Loading; progress-indicators/guidelines*
 - **CO-67** `see` Does every job over 5 seconds show what it is doing, a measured bar, "312 of 500 … about 4 minutes left", a way to stop, and that the person can leave the page? *DESIGN.md §5 Progress; progress-indicators/guidelines*
 - **CO-68** `source` Does every loading indicator have a name saying what loads ("Loading results")? *progress-indicators/accessibility*
-- **CO-69** `see` Does every data view have loading, empty and error states; empty saying why with ways out; error saying what failed, that work is kept, with Try again? *DESIGN.md §1.7, §5 Empty state, Error state, §9.13; constitution*
-- **CO-70** `see` Does everything edited in place show its saving, saved and failed states as §5 Save state sets, and does a failed save revert? *DESIGN.md §5 Save state; constitution*
+- **CO-69** `see` Does every data view have loading, empty and error states; empty saying why with ways out; error saying what failed, that work is kept, with Try again? *DESIGN.md §1, §5 Empty state, Error state, §9; front-end rules*
+- **CO-70** `see` Does everything edited in place show its saving, saved and failed states as §5 Save state sets, and does a failed save revert? *DESIGN.md §5 Save state; front-end rules*
 
 ## Top bar, selection bar, filter row
 

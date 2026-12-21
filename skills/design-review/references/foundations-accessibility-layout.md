@@ -36,8 +36,8 @@ Each line ends with its source: a DESIGN.md section, a Material page (key below)
 
 ## Contrast and state cues
 
-- **FA-1** `see` Does every text reach 4.5:1 (3:1 at 24px and up) on its real background, in each theme, with only disabled controls exempt? Does muted text stay off the fills §2 rules out? *DESIGN.md §2, §9.1; contrast; auto 1 (1440px only)*
-- **FA-2** `see` Do fields, checkboxes and switch tracks reach 3:1 with the control outline token? *DESIGN.md §2, §9.2; contrast; auto 2*
+- **FA-1** `see` Does every text reach 4.5:1 (3:1 at 24px and up) on its real background, in each theme, with only disabled controls exempt? Does muted text stay off the fills §2 rules out? *DESIGN.md §2, §9; contrast; auto 1 (1440px only)*
+- **FA-2** `see` Do fields, checkboxes and switch tracks reach 3:1 with the control outline token? *DESIGN.md §2, §9; contrast; auto 2*
 - **FA-3** `see` Are selected and invalid states shown by a second cue, never colour alone (hover is the state layer alone, §4), as "Selected, second cue" lists them? *DESIGN.md §4 "Selected, second cue"; states*
 
 ## Page structure
@@ -49,8 +49,8 @@ Each line ends with its source: a DESIGN.md section, a Material page (key below)
 
 ## Targets
 
-- **FA-8** `source` On touch (390px), is every control at least the touch size §4 sets (fields and pills grow, checkboxes and icon buttons get a hit area, a switch's whole row is its target)? *DESIGN.md §4 "Click and tap areas", §9.3; structure; auto 3*
-- **FA-9** `source` With a mouse (1440px), is every control at least the mouse size §4 sets? *DESIGN.md §4, §9.3; auto 3*
+- **FA-8** `source` On touch (390px), is every control at least the touch size §4 sets (fields and pills grow, checkboxes and icon buttons get a hit area, a switch's whole row is its target)? *DESIGN.md §4 "Click and tap areas", §9; structure; auto 3*
+- **FA-9** `source` With a mouse (1440px), is every control at least the mouse size §4 sets? *DESIGN.md §4, §9; auto 3*
 
 ## Keyboard and focus
 
@@ -59,7 +59,7 @@ Each line ends with its source: a DESIGN.md section, a Material page (key below)
 - **FA-12** `product` When a panel, dialog or menu opens, does focus move in, and on close return to the control that opened it? *DESIGN.md §5 names table "Panel, dialog, menu"; flow, panes*
 - **FA-13** `product` Does Escape close every open menu, dialog, panel and tooltip, without clearing typed text? *DESIGN.md §5 (Tooltip, names table); inputs*
 - **FA-14** `product` Is each complex widget (chart, segmented switch, single-choice pills, tabs) one Tab stop with arrow keys inside? *DESIGN.md §6 "Hover, tap, keyboard"; flow*
-- **FA-15** `product` Does every element Tab reaches show the focus ring §4 sets, in its variant on dark or filled surfaces? In product code, do the real controls behind anything the mockup draws as a plain element show it too? *DESIGN.md §4 "Keyboard focus", §9.4; states; auto 4 (mockup elements that are focusable)*
+- **FA-15** `product` Does every element Tab reaches show the focus ring §4 sets, in its variant on dark or filled surfaces? In product code, do the real controls behind anything the mockup draws as a plain element show it too? *DESIGN.md §4 "Keyboard focus", §9; states; auto 4 (mockup elements that are focusable)*
 - **FA-16** `product` Is no focus ring ever hidden under the pinned top bar, the selection bar or a toast? *DESIGN.md §5 Top bar; fab-a11y*
 - **FA-17** `product` If the screen has keyboard shortcuts: do they use two keys, or work only while their component has focus, and are they listed? *flow*
 
@@ -68,7 +68,7 @@ Each line ends with its source: a DESIGN.md section, a Material page (key below)
 - **FA-18** `source` Does every icon-only control have a name that says its purpose, matching any visible label? *DESIGN.md §5 Icon button, names table; elements*
 - **FA-19** `source` Where an action repeats on a screen (Save, More actions, View), does each name include its object ("Save Jane Doe")? *DESIGN.md §5 Icon button; elements*
 - **FA-20** `source` Is no name repeating its role ("Close button")? *elements*
-- **FA-21** `source` Are decorative icons hidden from assistive technology, and meaningful ones (status icons, brand marks with no word beside them) named? *DESIGN.md §5 names table "Platform counts"; elements*
+- **FA-21** `source` Are decorative icons hidden from assistive technology, and meaningful ones (status icons, brand marks with no word beside them) named? *DESIGN.md §5 names table; elements*
 - **FA-22** `source` Is every interactive element a native control or given the role in DESIGN.md's names table? *DESIGN.md §5 names table; designing*
 
 ## Interaction states
@@ -89,7 +89,7 @@ Each line ends with its source: a DESIGN.md section, a Material page (key below)
 
 ## Layout and widths
 
-- **FA-33** `source` Is there no sideways scroll at any width from 360 to 1920px, including 720px (1440px at 200% zoom), and no scrollbar showing inside the page at rest (a panel that scrolls on its own shows its bar only on hover or focus; an open menu may keep one)? *DESIGN.md §9.9; bp; auto 9 (390, 720, 900, 1440, 1920)*
+- **FA-33** `source` Is there no sideways scroll at any width from 360 to 1920px, including 720px (1440px at 200% zoom), and no scrollbar showing inside the page at rest (a panel that scrolls on its own shows its bar only on hover or focus; an open menu may keep one)? *DESIGN.md §9; bp; auto 9 (390, 720, 900, 1440, 1920)*
 - **FA-34** `source` When the layout changes with width, do swapped parts do the same job (never a button turned into a chip)? Do navigation, search and filters change at the widths §5 sets, with nothing lost? *DESIGN.md §5 Top bar, Filter pill; bp*
 - **FA-35** `see` M3 Is reading text (bios, notes, briefs, help) held to about 40–60 characters a line? *bp*
 - **FA-36** `product` M3 Is a compact table a choice the person makes, never switched on by width, with text size and targets unchanged? *density, chips-a11y*
@@ -113,7 +113,7 @@ Each line ends with its source: a DESIGN.md section, a Material page (key below)
 
 - **FA-46** `see` Is the whole layout mirrored with start and end (navigation, panel from the inline end, reading from top right), with no left/right padding or margins? *DESIGN.md §7; rtl*
 - **FA-47** `source` Are handles, emails, phones, percentages and Latin numbers isolated left to right, the handle alone and not its whole line? *DESIGN.md §7; rtl*
-- **FA-48** `source` Do names, bios, notes and captions sit in `<bdi>` in every language, with no `dir="auto"` on containers? *DESIGN.md §7; constitution; rtl*
-- **FA-49** `see` Are things that show direction mirrored (back and forward arrows, trend arrows, time axes, carousel drift, progress bars and steps filling from the right), and brand marks, photos, numbers, clock and refresh icons not? *DESIGN.md §6 "Arabic", §7; rtl*
+- **FA-48** `source` Do names, bios, notes and captions sit in `<bdi>` in every language, with no `dir="auto"` on containers? *DESIGN.md §7; front-end rules; rtl*
+- **FA-49** `see` Are things that show direction mirrored (back and forward arrows, trend arrows, time axes, carousel drift, progress bars and steps filling from the right), and brand marks, photos, numbers, clock and refresh icons not? *DESIGN.md §6, §7; rtl*
 - **FA-50** `see` Does a filter pill's remove × sit at the end side? *DESIGN.md §5 Filter pill; rtl*
-- **FA-51** `see` Is all interface text translated (handles, emails and Latin numbers stay as they are), and does each role use the font, case and letter-spacing §3 and §7 set for that script? *DESIGN.md §3, §7, §9.12*
+- **FA-51** `see` Is all interface text translated (handles, emails and Latin numbers stay as they are), and does each role use the font, case and letter-spacing §3 and §7 set for that script? *DESIGN.md §3, §7, §9*

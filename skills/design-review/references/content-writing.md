@@ -32,7 +32,7 @@ Each line ends with its source: a DESIGN.md section, a Material page (key below)
 - **CW-6** `see` M3 Does no sentence start with a bare "This" or "That", and no short string lean on "it"? *global-words*
 - **CW-7** `see` Is there no idiom or slang in fixed copy? *global*
 - **CW-8** `product` M3 In product code, does every string with a placeholder, a local reference or a word with two meanings carry a note for translators? *global*
-- **CW-9** `product` Are statuses, categories, countries and formats named as the data source names them? *DESIGN.md §8; constitution*
+- **CW-9** `product` Are statuses, categories, countries and formats named as the data source names them? *DESIGN.md §8; front-end rules*
 
 ## Punctuation and numbers
 
@@ -44,7 +44,7 @@ Each line ends with its source: a DESIGN.md section, a Material page (key below)
 - **CW-15** `see` M3 Are ampersands used only in headings, column heads, navigation and buttons? *grammar*
 - **CW-16** `see` Are numbers in §8's format, prices with thousands separators and the currency named once nearby? *DESIGN.md §8 Numbers; grammar*
 - **CW-17** `see` Are dates in §8's format, recent updates relative ("3 days ago") if §8 says so? *DESIGN.md §8 Dates*
-- **CW-18** `see` Does every missing value show §8's missing-value mark, never "Not available", "N/A", 0 or a guessed default? *DESIGN.md §1.7, §8; constitution*
+- **CW-18** `see` Does every missing value show §8's missing-value mark, never "Not available", "N/A", 0 or a guessed default? *DESIGN.md §1, §8; front-end rules*
 
 ## Messages
 
