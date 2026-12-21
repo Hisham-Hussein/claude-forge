@@ -11,7 +11,7 @@ Review a design against its own rules. Order on a conflict: the project's consti
 
 - **The concept:** a folder and its DESIGN.md. Use the ones you are given. Otherwise use `<folder>/DESIGN.md`, then the project's own (`design/DESIGN.md`, `DESIGN.md`). DESIGN.md's header can name another file as its reference CSS and screens. With no DESIGN.md at all, say so and review against Material and WCAG only.
 - **Mockup layout:** pages, CSS and JS in `src/`, renders in `renders/`, the captured inspiration in `inspiration-<source>/`.
-- **The constitution** is optional. Use the file you are given, or the one DESIGN.md's header links, or `docs/frontend/CONSTITUTION.md`. If there is none, skip every constitution step and do not report its absence.
+- **The constitution** is optional. Use the file you are given, or the one DESIGN.md's header links, or `.claude/rules/frontend-constitution.md`, or `docs/frontend/CONSTITUTION.md`. If there is none, skip every constitution step and do not report its absence.
 - **Who decides:** the user, or, when another skill called you, the end of that run ("Called by another skill").
 
 `scripts/` below means this skill's folder. Run the scripts from the project (`node <skill>/scripts/check.cjs <folder> --design <DESIGN.md>`; `--design` is needed only when DESIGN.md is not in the folder). They need Playwright: they look in the project, `NODE_PATH` and the global npm folder.
