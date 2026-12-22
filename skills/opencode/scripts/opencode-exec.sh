@@ -11,37 +11,70 @@
 # Exit: 0 done, 2 bad arguments / empty prompt / model or variant unavailable (nothing ran),
 #       3 timed out (OPENCODE_TIMEOUT s, default 3600), 4 usage limit, 5 empty or cut-off result,
 #       6 sandbox unavailable, other non-zero = OpenCode failed (read the transcript).
-# Env: OPENCODE_SEAT_MODEL (default model), OPENCODE_ALLOW_FREE=1 (allow *-free models: the free
-#      tier may use prompts for training; throwaway code only), OPENCODE_SANDBOX=off (no sandbox).
+# Env: OPENCODE_SEAT_MODEL (default model), OPENCODE_ALLOW_FREE=1 (allow unvetted *-free models: their
+#      terms may let OpenCode train on prompts; throwaway code only), OPENCODE_NO_FALLBACK=1 (no switch
+#      from the free DeepSeek to the paid one), OPENCODE_SANDBOX=off (no sandbox).
+# Fallback chain: free DeepSeek V4.1 Flash 1214 (OpenCode's promotion, the default while listed) -> the
+# paid Go DeepSeek V4.1 Flash (same model) -> free SubQ Savant 1.4. When a link is gone, rate-limited
+# or out of quota, the run moves to the next one by itself.
 # nvidia/ models (NVIDIA's free trial endpoint) run with --read only and are never the default; their
 # key is read from NVIDIA_ENV_FILE (default ~/.config/nvidia/agent.env) when NVIDIA_API_KEY is unset.
 set -uo pipefail
 
+LIMIT_RE='usage limit|rate.?limit|quota|insufficient|exceeded|too many requests|429|limit reached'
 EFFORTS=(none minimal low medium high xhigh max)
 # Seats must not inherit Claude's personal rules or skills; the prompt carries what the seat needs.
 export OPENCODE_DISABLE_CLAUDE_CODE_PROMPT=1 OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1 OPENCODE_DISABLE_AUTOUPDATE=1
 
+# Free models whose provider, per OpenCode's model docs (checked 2026-12-22), keeps no data or does not
+# train on it: allowed without OPENCODE_ALLOW_FREE. Recheck the docs before adding one.
+FREE_FIRST=opencode/deepseek-v4.1-flash-free LAST_RESORT=opencode/subq-savant-1.4-free
+VETTED_FREE=" $FREE_FIRST opencode/subq-savant-1.4-free opencode-go/subq-savant-1.4-free "
+orig_args=("$@")
+
 die() { echo "opencode-exec: $2" >&2; exit "$1"; }
 value() { [ -n "${2:-}" ] && [ "${2#--}" = "$2" ] || die 2 "$1 needs a value"; }
 # Free tier: a *-free model, or a zero-cost model on OpenCode's own provider (e.g. big-pickle).
-is_free() { case $1 in *-free|*-free\#*) return 0 ;; esac; model_list | awk -F'\t' -v m="${1%%#*}" '$1 == m && $3 == "free" {f=1} END {exit !f}'; }
+is_free() { case $VETTED_FREE in *" ${1%%#*} "*) return 1 ;; esac; case $1 in *-free|*-free\#*) return 0 ;; esac; model_list | awk -F'\t' -v m="${1%%#*}" '$1 == m && $3 == "free" {f=1} END {exit !f}'; }
 
 # Usable models as "provider/id<TAB>variant,variant<TAB>free|paid" (OpenCode's catalog, via its local service).
 model_list() {
-  opencode api model.list 2>/dev/null | jq -r '.data[]? | select(.enabled != false and (.status // "active") == "active")
+  opencode api model.list 2>/dev/null | jq -r '.data[]? | select(.enabled != false and ((.status // "active") | . == "active" or . == "beta"))
     | "\(.providerID)/\(.id)\t\([.variants[]? | if type == "string" then . else (.id // .name) end] | join(","))\t\(
       if (.id | endswith("-free")) or (.providerID == "opencode" and ([.cost[]? | .input, .output] | all(. == 0))) then "free" else "paid" end)"'
 }
 
+# The paid DeepSeek Flash: the Go plan (opencode-go/, flat monthly) over OpenCode Zen (opencode/, billed
+# per token), and the plain model over its -fast/-ultra-fast versions (they cost more).
+paid_model() {
+  model_list | awk -F'\t' 'tolower($1) ~ /deepseek.*flash/ && $3 == "paid" && $1 !~ /^nvidia\// {
+    r = ($1 ~ /^opencode-go\//) ? 0 : 2; if ($1 ~ /fast/) r++
+    if (best == "" || r < br) { best = $1; br = r } }
+    END { print best }'
+}
+listed() { model_list | cut -f1 | grep -qxF "$1"; }
 default_model() {
   [ -n "${OPENCODE_SEAT_MODEL:-}" ] && { echo "$OPENCODE_SEAT_MODEL"; return; }
-  local m
-  # Prefer the Go plan (opencode-go/, flat monthly) over OpenCode Zen (opencode/, billed per token).
-  m=$(model_list | awk -F'\t' 'tolower($1) ~ /deepseek.*flash/ && $3 == "paid" && $1 !~ /^nvidia\// {
-    if ($1 ~ /^opencode-go\//) { if (go == "") go = $1 } else if (other == "") other = $1 }
-    END { print (go != "" ? go : other) }')
+  if listed "$FREE_FIRST"; then echo "$FREE_FIRST"; return; fi
+  local m; m=$(paid_model)
+  [ -z "$m" ] && listed "$LAST_RESORT" && m=$LAST_RESORT
   [ -z "$m" ] && [ "${OPENCODE_ALLOW_FREE:-}" = 1 ] && m=$(model_list | cut -f1 | grep -iE 'deepseek.*flash' | head -1)
   echo "$m"
+}
+# A link of the chain failed (gone, rate limit, quota): rerun the same call on the next link, unless the
+# failed run may have left edits behind (a --write run that used a tool), which the caller reverts first.
+fall_back() {
+  [ "${OPENCODE_NO_FALLBACK:-}" != 1 ] || return 0
+  local cur=${model%%#*} paid next=""; paid=$(paid_model)
+  if [ "$cur" = "$FREE_FIRST" ]; then next=$paid; [ -n "$next" ] || listed "$LAST_RESORT" && next=${next:-$LAST_RESORT}
+  elif [ -n "$paid" ] && [ "$cur" = "$paid" ] && listed "$LAST_RESORT"; then next=$LAST_RESORT
+  fi
+  [ -n "$next" ] || return 0
+  if [ "$mode" = write ] && [ -s "${ev:-/dev/null}" ] && grep -q '"type":"tool_use"' "$ev"; then
+    echo "opencode-exec: $cur stopped mid-run (limit or outage): revert its edits, then rerun with --model $next"; exit 4
+  fi
+  echo "opencode-exec: $cur unavailable or limited ($1): rerunning on $next"
+  exec "$0" "${orig_args[@]}" --model "$next"
 }
 
 sandbox_ok() { [ "${OPENCODE_SANDBOX:-on}" = off ] || bwrap --ro-bind / / --dev /dev --proc /proc true 2>/dev/null; }
@@ -109,6 +142,7 @@ if [ "${model#*#}" != "$model" ]; then
   variant=${model#*#}; model=${model%%#*}
 else
   line=$(model_list | awk -F'\t' -v m="$model" '$1 == m')
+  [ -n "$line" ] || fall_back "not listed"
   [ -n "$line" ] || die 2 "model unavailable: $model (see '$0 models')"
   IFS=, read -r -a offered <<< "$(printf '%s' "$line" | cut -f2)"
   if [ ${#offered[@]} -gt 0 ]; then
@@ -176,11 +210,15 @@ echo "opencode-exec: session=$sid steps=$(get steps) tokens in=$(get tin) out=$(
 errors=$(printf '%s' "$summary" | jq -r '.errors[]')
 if [ -n "$errors" ]; then
   echo "opencode-exec: errors: $errors"
-  printf '%s' "$errors" | grep -qiE 'no-route|unavailable|not found' && exit 2
-  printf '%s' "$errors" | grep -qiE 'usage limit|rate.?limit|quota|insufficient|exceeded|too many requests|429|limit reached' && { echo "opencode-exec: USAGE LIMIT"; exit 4; }
+  printf '%s' "$errors" | grep -qiE 'no-route|unavailable|not found' && { fall_back unavailable; exit 2; }
+  printf '%s' "$errors" | grep -qiE "$LIMIT_RE" && { fall_back "usage limit"; echo "opencode-exec: USAGE LIMIT"; exit 4; }
   [ "$status" -ne 0 ] && exit "$status"; exit 1
 fi
-if [ "$status" -ne 0 ]; then echo "opencode-exec: opencode exited $status; stderr tail:"; tail -n 20 "$tmp/stderr"; exit "$status"; fi
+if [ "$status" -ne 0 ]; then
+  echo "opencode-exec: opencode exited $status; stderr tail:"; tail -n 20 "$tmp/stderr"
+  grep -qiE "$LIMIT_RE" "$tmp/stderr" && { fall_back "usage limit"; echo "opencode-exec: USAGE LIMIT"; exit 4; }
+  exit "$status"
+fi
 final=$(get final)
 if [ "$(get reason)" != stop ] || [ -z "${final//[[:space:]]/}" ]; then
   echo "opencode-exec: EMPTY OR CUT-OFF RESULT (last step reason '$(get reason)'): treat as not done"; exit 5

@@ -4,7 +4,7 @@
 #        codex-exec.sh (--write|--read) [--provider openai|deepseek|opencode|antigravity] [--model <m>] [--effort <e>]
 #                      --prompt-file <f> [--last-message <f>]
 # --write: workspace-write sandbox (implementer, fixer). --read: read-only sandbox (reviewers).
-# --provider deepseek runs DeepSeek on OpenCode Go (default opencode-go/deepseek-v4.1-flash; deepseek-v4-pro
+# --provider deepseek runs DeepSeek on OpenCode (default the free opencode/deepseek-v4.1-flash-free, then paid Go, then Savant; deepseek-v4-pro
 # -> opencode-go/deepseek-v4-pro). Only when OpenCode Go reports its usage limit does it fall back to
 # DeepSeek's own API (codex exec with the ~/.codex-deepseek profile, deepseek-flash or deepseek-v4-pro),
 # and only if the run left the working tree unchanged; otherwise it exits 4 (revert, then re-dispatch).
@@ -102,7 +102,7 @@ fi
 if [ "$provider" = deepseek ]; then
   case ${model:-deepseek-flash} in
     deepseek-pro|deepseek-v4-pro|*/deepseek-v4-pro) oc_model=opencode-go/deepseek-v4-pro api_model=deepseek-v4-pro ;;
-    *) oc_model=opencode-go/deepseek-v4.1-flash api_model=deepseek-flash ;;
+    *) oc_model=opencode/deepseek-v4.1-flash-free api_model=deepseek-flash ;; # free first; opencode-exec falls back to paid Go, then Savant
   esac
   before=$(tree_state)
   oc_run "$oc_model"; status=$?

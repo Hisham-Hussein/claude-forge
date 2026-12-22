@@ -15,13 +15,16 @@ OpenCode's final message. Runner: `$R = ${CLAUDE_SKILL_DIR}/scripts/opencode-exe
 user what it said (usually `opencode auth login` to sign in to OpenCode Go). `$R models` lists the
 usable models, whether each is free or paid, and the effort variants each one offers.
 
-Free-tier models (`*-free`, and zero-cost OpenCode models such as `big-pickle`) are refused unless
-`OPENCODE_ALLOW_FREE=1`: their terms let OpenCode use prompts for training. Set it only for
-throwaway code the user is happy to share; with it set (export it before `check`), `check` reports
-ready on free models even when OpenCode is not signed in.
+Two free models are vetted and always allowed: `opencode/deepseek-v4.1-flash-free` (zero
+retention, no training) and `opencode/subq-savant-1.4-free` (no training; its own daily request
+limit), per OpenCode's model docs as of 2026-12-22. Other free-tier models (`*-free`, and zero-cost
+OpenCode models such as `big-pickle`) are refused unless `OPENCODE_ALLOW_FREE=1`: their terms may
+let OpenCode use prompts for training. Set it only for throwaway code the user is happy to share;
+with it set (export it before `check`), `check` reports ready on free models even when OpenCode is
+not signed in.
 
-Client or proprietary code: OpenCode Go's zero retention for its DeepSeek models rests on an
-agreement renewed monthly. Before the first run on such a repo in a session, confirm with the user.
+Client or proprietary code: zero retention for DeepSeek on OpenCode rests on provider agreements
+that can change. Before the first run on such a repo in a session, confirm with the user.
 
 ## 2. Write the prompt file
 
@@ -40,11 +43,16 @@ Put the prompt in the scratchpad (not the repo) unless the task needs it there.
 
 ## 3. Pick model, effort and access
 
-- **Model:** default `opencode-go/deepseek-v4.1-flash` for every run, reviews included. Use another
-  model (for example `opencode-go/deepseek-v4-pro`) only when the user names it. Stay on
-  `opencode-go/` models: they run on the flat Go plan, while `opencode/` models (OpenCode Zen) are
-  billed per token. A model named without a provider means the Go one: "Kimi" is
-  `opencode-go/kimi-k3.1-pro`.
+- **Model:** leave `--model` out for every run, reviews included. The runner follows a free-first
+  chain: `opencode/deepseek-v4.1-flash-free` (OpenCode's limited-time promotion of the same DeepSeek
+  V4.1 Flash 1214 the Go plan serves), then the paid `opencode-go/deepseek-v4.1-flash`, then
+  `opencode/subq-savant-1.4-free` (about level on coding, slower). When a link is gone,
+  rate-limited or out of quota it reruns the call on the next one by itself and says so; this
+  spends the free promotion before the Go plan's quota. `OPENCODE_NO_FALLBACK=1` turns it off.
+  Use another model (for example `opencode-go/deepseek-v4-pro`) only when the user names it. Other
+  paid models stay on `opencode-go/`: they run on the flat Go plan, while paid `opencode/` models
+  (OpenCode Zen) are billed per token. A paid model named without a provider means the Go one:
+  "Kimi" is `opencode-go/kimi-k3.1-pro`.
 - **NVIDIA's free models** (`nvidia/...`, e.g. `nvidia/moonshotai/kimi-k3.1-pro`): only when the user
   says "NVIDIA". NVIDIA's trial terms allow evaluation only and let it use prompts to improve its
   models, so the runner refuses them with `--write` and never picks one as the default. It loads the
@@ -74,8 +82,10 @@ $R --write|--read [--model <provider/model>] [--effort <e>] --prompt-file <promp
 - Timeout: `OPENCODE_TIMEOUT` seconds, default 3600.
 
 Exit codes: 0 done. 2 bad call, empty prompt, or model/variant unavailable: fix it, nothing ran.
-3 timed out. 4 usage limit (OpenCode Go's 5-hour or weekly cap): stop and tell the user; do not
-quietly redo the work yourself. 5 empty or cut-off result (OpenCode can record a dropped stream as
+3 timed out. 4 usage limit: the whole chain is used up (or the user's named model hit its cap):
+stop and tell the user; do not quietly redo the work yourself. If the message says a model
+"stopped mid-run", a `--write` run may have left edits: revert them, then rerun with the `--model`
+it names. 5 empty or cut-off result (OpenCode can record a dropped stream as
 a clean stop): not done, revert any partial edits and run again fresh. 6 sandbox unavailable. Any
 other non-zero: read the end of `<run.log>`.
 

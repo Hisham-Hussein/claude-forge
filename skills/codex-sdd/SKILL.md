@@ -89,7 +89,7 @@ Codex turn can outlast the Bash timeout; you are notified when it exits):
   fall back to Claude subagents. Any other non-zero: read the log tail, then re-dispatch fresh
   or stop with the error.
 - **Models:** `openai` default `gpt-6.2-sol`; `deepseek` default DeepSeek Flash
-  (`opencode-go/deepseek-v4.1-flash`; Pro, `deepseek-v4-pro`, only when the user names it); `opencode` default is `opencode-go/deepseek-v4.1-flash` (the `check` line names it; `$K/../opencode/scripts/opencode-exec.sh models` lists the rest); `antigravity` default `gemini-4-carbon` (`$K/../antigravity/scripts/agy-exec.sh models` lists the rest). Effort default `medium`. If the user names a model or effort in any wording
+  (free first: `opencode/deepseek-v4.1-flash-free`, then paid `opencode-go/deepseek-v4.1-flash`, then `opencode/subq-savant-1.4-free`, switched by the runner; Pro, `deepseek-v4-pro`, only when the user names it); `opencode` default is the same free-first chain (the `check` line names the current link; `$K/../opencode/scripts/opencode-exec.sh models` lists the rest); `antigravity` default `gemini-4-carbon` (`$K/../antigravity/scripts/agy-exec.sh models` lists the rest). Effort default `medium`. If the user names a model or effort in any wording
   ("use 6 astra", "reviewers on v4-pro, max"), use it for all seats or only the seats they name.
   Rounds 4-5 and the final review raise effort one step (`medium` → `high`) unless the user set
   it. Effort names differ by provider; the wrapper maps them (OpenAI `max` → `xhigh`; DeepSeek,
