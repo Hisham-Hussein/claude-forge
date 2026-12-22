@@ -57,7 +57,7 @@ Put the prompt in the scratchpad (not the repo) unless the task needs it there.
   says "NVIDIA". NVIDIA's trial terms allow evaluation only and let it use prompts to improve its
   models, so the runner refuses them with `--write` and never picks one as the default. It loads the
   key itself from `~/.config/nvidia/agent.env`; never read or print that file.
-- **Effort:** `none|minimal|low|medium|high|xhigh|max` (default `medium`). Each model offers its own
+- **Effort:** `none|minimal|low|medium|high|xhigh|max` (default `high`). Each model offers its own
   variants; the runner takes the nearest one at or above what you ask and prints it. Raise effort
   for subtle bugs and reviews; lower it for mechanical edits.
 - **Access:** `--read` for reviews, diagnosis and research: the whole filesystem is read-only to

@@ -99,7 +99,7 @@ case ${1:-} in
   models) model_list | awk -F'\t' '{printf "%-50s %-5s effort: %s\n", $1, $3, ($2 == "" ? "(none)" : $2)}'; exit 0 ;;
 esac
 
-mode="" model="" effort=medium prompt="" last="" events="" session="" agent="" adds=()
+mode="" model="" effort=high prompt="" last="" events="" session="" agent="" adds=()
 while [ $# -gt 0 ]; do
   case $1 in
     --write) mode=write ;;
