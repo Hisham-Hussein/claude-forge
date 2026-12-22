@@ -1,6 +1,6 @@
 ---
 name: writing-specs
-description: How a spec, design document or UX document gets written - spikes first, phases of about 80-120 lines each checked, reviewed by Opus 5.5 at high effort, fixed and committed, then the Verification Checklist, the builder check and Mode D. Use it instead of calling superpowers:brainstorming directly whenever the work ends in a written spec, design or UX document, even if the user only says "write the spec", "brainstorm this" or "design X"; it runs superpowers:brainstorming itself.
+description: How a spec, design document or UX document gets written - spikes first, phases of about 80-120 lines each checked, reviewed by Opus 5.6 at high effort, fixed and committed, then the Verification Checklist, the builder check and Mode D. Use it instead of calling superpowers:brainstorming directly whenever the work ends in a written spec, design or UX document, even if the user only says "write the spec", "brainstorm this" or "design X"; it runs superpowers:brainstorming itself.
 ---
 
 # Writing specs
@@ -11,7 +11,7 @@ description: How a spec, design document or UX document gets written - spikes fi
 
 Before writing, run spikes on what the design depends on: outside APIs, speed at the target size, real data. Findings go in `experiments/`.
 
-Write a long spec or UX document in phases of about 80–120 lines. Each phase: a check script, then one independent review agent (Opus 5.5 at high effort; state the run count first), then judge every finding in the files and fix the real ones without asking, by correcting or deleting text first (new text brings new mistakes; add only when nothing else fixes it), then commit. Never draft the next phase before the current one is fixed. Then the Verification Checklist (18), the builder check and Mode D. Hisham approves only the finished spec.
+Write a long spec or UX document in phases of about 80–120 lines. Each phase: a check script, then one independent review agent (Opus 5.6 at high effort; state the run count first), then judge every finding in the files and fix the real ones without asking, by correcting or deleting text first (new text brings new mistakes; add only when nothing else fixes it), then commit. Never draft the next phase before the current one is fixed. Then the Verification Checklist (18), the builder check and Mode D. Hisham approves only the finished spec.
 
 ## 18. Every spec must include a Verification Checklist
 
